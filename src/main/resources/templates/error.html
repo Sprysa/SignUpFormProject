@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+</head>
+<body>
+    <h1>Registration Failed</h1>
+    
+    <p style="color: red;" th:text="${errorMessage}">An error occurred.</p>
+    
+    <br>
+    
+    <a href="/signup">Go Back to Sign-Up Form</a><br>
+    <a href="/participants">View All Participants</a>
+</body>
+</html>

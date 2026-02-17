@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Sign-Up</title>
+</head>
+<body>
+    <h1>Event Sign-Up Form</h1>
+    
+    <p>Participants registered: <strong th:text="${participantCount}">0</strong> / 10</p>
+    
+    <form th:action="@{/signup}" th:object="${participant}" method="post">
+        <div>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" th:field="*{name}" required>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
+        </div>
+        
+        <br>
+        
+        <div>
+            <label for="age">Age:</label><br>
+            <input type="number" id="age" th:field="*{age}" min="1" required>
+            <span th:if="${#fields.hasErrors('age')}" th:errors="*{age}" style="color: red;"></span>
+        </div>
+        
+        <br>
+        
+        <button type="submit">Sign Up</button>
+    </form>
+    
+    <br>
+    <a href="/participants">View All Participants</a>
+</body>
+</html>

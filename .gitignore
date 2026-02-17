@@ -1,0 +1,8 @@
+# Maven
+target/
+
+# IDE - VS Code
+.vscode/
+
+# Configuration with sensitive data
+src/main/resources/application.properties
